@@ -1,7 +1,7 @@
 import React from 'react'
 import Home from "../sections/Home.jsx"
 import About from '../sections/About.jsx'
-import Skills from '../sections/Skills.jsx'
+// import Skills from '../sections/Skills.jsx'
 import Experience from '../sections/Experience.jsx'
 import Contact from '../sections/Contact.jsx'
 // import Projects from '../sections/Projects.jsx'
@@ -12,7 +12,6 @@ const Main = () => {
     <div>
        <Home/>
       <About/>
-      <Skills/>
       {/* <Projects/> */}
       <Experience/>
       <Testimonials/>

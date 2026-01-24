@@ -1,5 +1,4 @@
-import { motion } from "framer-motion";
-
+import React from "react";
 import m1 from "../assets/m1.png";
 import w1 from "../assets/w1.png";
 import m2 from "../assets/m2.png";
@@ -40,40 +39,48 @@ export default function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="relative min-h-screen bg-[#00161e] text-[#efefef] flex flex-col items-center justify-between px-6 py-20"
+      className="relative bg-[#00161e] text-white px-6 sm:px-16 py-24 overflow-hidden"
     >
-      <motion.h2
-        className="text-2xl sm:text-4xl font-bold mb-10 text-[#fae10a]"
-        initial={{ opacity: 0, y: -50 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-      >
-        What People Say
-      </motion.h2>
+      {/* Background Shape Accents */}
+      <div className="absolute -top-40 -left-40 w-[500px] h-[500px] rounded-l-[250px] bg-gradient-to-br from-[#5535B2]/60 to-[#422D8F]/60 blur-[180px] z-0" />
+      <div className="absolute -bottom-32 -right-32 w-[500px] h-[500px] rounded-r-[250px] bg-gradient-to-tl from-[#22BABA]/60 to-[#1A8E8D]/60 blur-[180px] z-0" />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-10 max-w-full w-full">
+      {/* Section Heading */}
+      <div className="relative z-10 text-center mb-16 max-w-3xl mx-auto">
+        <h2 className="text-4xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#5535B2] via-[#22BABA] to-[#22BABA]">
+          What People Say About Us
+        </h2>
+        <p className="text-white/70 mt-4 text-lg sm:text-xl">
+          Trusted by global brands and visionary businesses. Real feedback from our valued clients.
+        </p>
+      </div>
+
+      {/* Testimonials Grid */}
+      <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-12 max-w-6xl mx-auto">
         {testimonials.map((t, i) => (
-          <motion.div
-            key={t.name + i}
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: i * 0.2 }}
-            viewport={{ once: true }}
-            className="bg-[#00161e]/70 backdrop-blur-lg border border-[#fae10a]/30 p-6 rounded-2xl flex flex-col items-center text-center transform transition duration-500
-              hover:scale-105 hover:-rotate-1 hover:shadow-[0_0_15px_#fae10a]"
+          <div
+            key={i}
+            className={`relative bg-gradient-to-br from-[#5535B2]/20 to-[#22BABA]/20 border border-white/10 p-8 rounded-3xl shadow-2xl transform transition-all duration-300 hover:scale-105 hover:shadow-[0_0_50px_#5535B2]`}
           >
+            {/* Left Decorative D Shape */}
+            <div className="absolute -top-10 -left-10 w-20 h-20 rounded-l-[50%] bg-[#5535B2]/40 shadow-lg" />
+            {/* Right Decorative X Dot */}
+            <div className="absolute -bottom-6 -right-6 w-6 h-6 rounded-full bg-[#22BABA]/70 shadow-md" />
+
             <img
               src={t.image}
-              alt=""
-              className="w-16 h-16 rounded-full border-2 border-[#fae10a]/50 mb-4 object-cover"
-              loading="lazy"
+              alt={t.name}
+              className="w-16 h-16 rounded-full border-2 border-[#5535B2]/50 mb-4 object-cover mx-auto"
             />
-            <p className="text-[#efefef]/80 italic mb-4">{t.review}</p>
-            <h3 className="text-lg font-semibold text-[#fae10a]">{t.name}</h3>
-            <p className="text-sm text-[#efefef]/70">{t.role}</p>
-          </motion.div>
+            <p className="text-white/80 italic mb-4 text-center">{t.review}</p>
+            <h3 className="text-xl font-semibold text-[#fae10a] text-center">{t.name}</h3>
+            <p className="text-sm text-white/60 text-center">{t.role}</p>
+          </div>
         ))}
       </div>
+
+      {/* Decorative Bottom Gradient Blur */}
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[400px] h-[400px] rounded-full bg-gradient-to-t from-[#5535B2]/30 to-[#22BABA]/30 blur-[200px] z-0" />
     </section>
   );
 }

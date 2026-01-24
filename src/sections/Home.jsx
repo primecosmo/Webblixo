@@ -1,25 +1,16 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import ParticlesBackground from "../components/ParticlesBackground";
-import { FaLinkedin, FaFacebookF, FaInstagram } from "react-icons/fa";
 
 export default function Home() {
   const roles = useMemo(
-    () => [
-      "WEB DEVELOPMENT",
-      "GRAPHIC DESIGNING",
-      "SEO OPTIMIZATION",
-      "SOCIAL & DIGITAL MEDIA MANAGEMENT",
-    ],
+    () => ["WEB DEVELOPMENT", "GRAPHIC DESIGN", "SEO OPTIMIZATION", "DIGITAL MEDIA"],
     []
   );
 
   const [index, setIndex] = useState(0);
   const [subIndex, setSubIndex] = useState(0);
   const [deleting, setDeleting] = useState(false);
-  const [blink, setBlink] = useState(true);
 
-  /* ---------- TYPING EFFECT ---------- */
   useEffect(() => {
     const current = roles[index];
     const timeout = setTimeout(() => {
@@ -29,146 +20,90 @@ export default function Home() {
         setTimeout(() => setDeleting(true), 1000);
       } else if (deleting && subIndex > 0) {
         setSubIndex((v) => v - 1);
-      } else if (deleting && subIndex === 0) {
+      } else {
         setDeleting(false);
         setIndex((p) => (p + 1) % roles.length);
       }
     }, deleting ? 40 : 80);
 
     return () => clearTimeout(timeout);
-  }, [subIndex, index, deleting, roles]);
-
-  /* ---------- CURSOR BLINK ---------- */
-  useEffect(() => {
-    const blinkInterval = setInterval(() => setBlink((prev) => !prev), 500);
-    return () => clearInterval(blinkInterval);
-  }, []);
+  }, [subIndex, deleting, index, roles]);
 
   return (
-    <section
-      id="home"
-      className="w-full min-h-screen flex items-center justify-center px-6 sm:px-16 relative bg-[#00161e] overflow-hidden pt-20 sm:pt-35 pb-10"
-    >
-      <ParticlesBackground />
+    <section id="home" className="relative min-h-screen bg-[#0a0a0f] overflow-hidden px-6 sm:px-16 pt-32">
 
-      {/* BACKGROUND GLOWS */}
+      {/* Subtle Neon Grid Background */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 left-0 w-64 h-64 rounded-full bg-[#32ddf9] opacity-20 blur-[120px] animate-pulse" />
-        <div className="absolute bottom-0 right-0 w-64 h-64 rounded-full bg-[#0589d3] opacity-25 blur-[120px] animate-pulse" />
+        <div className="absolute inset-0"
+             style={{
+               backgroundImage: `
+                 linear-gradient(rgba(85,53,178,0.05) 1px, transparent 1px),
+                 linear-gradient(90deg, rgba(34,186,186,0.05) 1px, transparent 1px)
+               `,
+               backgroundSize: "80px 80px"
+             }}
+        />
       </div>
 
-      <div className="relative z-10 flex flex-col items-center text-center max-w-5xl">
+      {/* Neon Blobs */}
+      <div className="absolute -top-40 -left-40 w-[500px] h-[500px] bg-[#5535B2]/30 blur-[220px]" />
+      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-[#22BABA]/30 blur-[220px]" />
 
-        {/* TYPING TEXT */}
-        <motion.p
-          className="text-[#efefef] text-sm sm:text-base md:text-lg tracking-widest"
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-        >
-          {roles[index].substring(0, subIndex)}
-          <span
-            className={`inline-block w-0.5 ml-1 bg-[#fae10a] ${
-              blink ? "opacity-100" : "opacity-0"
-            }`}
-          />
-        </motion.p>
+      <div className="relative z-10 max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
 
-        {/* MAIN HEADING */}
-        <motion.h1
-          className="text-[#efefef] font-extrabold text-2xl sm:text-3xl md:text-4xl lg:text-5xl mt-3 leading-tight"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-        >
-          Empowering ideas.
-          <br />
-          <span className="text-[#fae10a]">
-            Redefining the future of technology
-          </span>
-        </motion.h1>
+        {/* LEFT: Brand + Text */}
+        <motion.div initial={{ opacity: 0, x: -50 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8 }}>
+          <p className="text-[#5535B2] tracking-[0.3em] mb-4 text-sm sm:text-base">DEVLEX SOLUTIONS</p>
 
-        {/* SUBTITLE */}
-        <motion.p
-          className="text-[#efefef]/80 mt-3 max-w-2xl text-sm sm:text-base md:text-xl leading-relaxed"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-        >
-          We push technology forward, building intelligent, high-performance
-          solutions defined by speed, scalability, and modern engineering.
-        </motion.p>
+          <h1 className="text-white font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-tight">
+            Building <br/>
+            <span className="bg-gradient-to-r from-[#5535B2] to-[#22BABA] bg-clip-text text-transparent">
+              Future-Ready Tech
+            </span>
+          </h1>
 
-        {/* BUTTONS */}
-        <motion.div
-          className="flex flex-wrap gap-4 mt-5 justify-center"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-        >
-          <a
-            href="#about"
-            className="bg-[#32ddf9] px-6 sm:px-8 py-3 sm:py-4 text-black rounded-xl text-sm sm:text-base font-semibold 
-            hover:bg-[#0589d3] transition shadow-lg shadow-[#32ddf9]/40"
-          >
-            Why Us?
-          </a>
+          <div className="mt-4 text-white/80 text-sm sm:text-base tracking-widest h-7">
+            {roles[index].substring(0, subIndex)}
+            <span className="ml-1 animate-pulse text-[#5535B2]">|</span>
+          </div>
 
-          <a
-            href="#contact"
-            className="border border-[#32ddf9] px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base text-[#32ddf9] rounded-xl font-semibold 
-            hover:bg-[#32ddf9] hover:text-black transition"
-          >
-            Let’s Connect
-          </a>
+          <p className="mt-6 text-white/70 leading-relaxed max-w-xl">
+            DEVLEX crafts intelligent, scalable digital solutions with neon-inspired visuals,
+            futuristic interactions, and modern engineering at heart.
+          </p>
+
+          {/* Buttons */}
+          <div className="mt-8 flex gap-4 flex-wrap">
+            <a href="#about"
+               className="px-7 py-3 rounded-xl bg-gradient-to-r from-[#5535B2] to-[#22BABA] text-white font-medium shadow-[0_0_30px_rgba(85,53,178,0.6)] hover:scale-105 transition">
+              Explore DEVLEX
+            </a>
+            <a href="#contact"
+               className="px-7 py-3 rounded-xl border border-[#5535B2] text-[#5535B2] hover:bg-[#5535B2] hover:text-black transition">
+              Start a Project
+            </a>
+          </div>
         </motion.div>
 
-        {/* SOCIAL ICONS */}
-        <div className="flex gap-5 mt-6 text-2xl sm:text-3xl">
-          {[
-            {
-              link: "https://www.linkedin.com/company/britops-taxi-services/",
-              icon: <FaLinkedin />,
-            },
-            {
-              link: "https://www.facebook.com/share/1AU6hDXScq/",
-              icon: <FaFacebookF />,
-            },
-            {
-              link: "https://www.instagram.com/webblixo.tech.solutions?igsh=MWJpM2Ywc2JycWJidQ==",
-              icon: <FaInstagram />,
-            },
-          ].map((item, i) => (
-            <a
-              key={i}
-              href={item.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-12 sm:w-14 h-12 sm:h-14 flex items-center justify-center rounded-full 
-              border border-[#32ddf9] 
-              bg-gradient-to-br from-[#32ddf9]/20 to-[#0589d3]/20
-              text-[#efefef] shadow-[0_0_12px_#32ddf980] 
-              hover:shadow-[0_0_18px_#32ddf9ff,0_0_25px_#0589d3ff]
-              hover:scale-110 transition-all duration-300"
-            >
-              {item.icon}
-            </a>
-          ))}
-        </div>
+        {/* RIGHT: Floating DEVLEX Cards */}
+        <motion.div initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }}
+                    className="relative flex flex-col gap-6">
 
-        {/* STATS */}
-        <motion.div
-          className="w-full max-w-4xl bg-[#00161e]/50 backdrop-blur-xl rounded-2xl 
-          border border-[#0589d3]/40 mt-12 p-5 grid grid-cols-2 sm:grid-cols-4 gap-4 text-[#efefef]"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-        >
-          {[
-            ["1.5K", "Projects Completed"],
-            ["450+", "Happy Clients"],
-            ["100%", "Customer Satisfaction"],
-            ["12", "Years Experience"],
-          ].map(([num, text], i) => (
-            <div key={i} className="flex flex-col items-center">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold">{num}</h2>
-              <p className="text-xs sm:text-sm md:text-base opacity-70">{text}</p>
-            </div>
+          {[ 
+            { title: "Innovative Design", desc: "Creative solutions for modern brands" },
+            { title: "Smart Development", desc: "High performance, scalable systems" },
+            { title: "SEO & Marketing", desc: "Grow your brand presence" },
+            { title: "Digital Strategy", desc: "Data-driven decisions & insights" },
+          ].map((card, i) => (
+            <motion.div key={i}
+                        className="p-6 rounded-2xl bg-gradient-to-br from-[#5535B2]/20 to-[#22BABA]/20 border border-white/10 backdrop-blur-md
+                                   shadow-[0_0_25px_rgba(85,53,178,0.4)] hover:shadow-[0_0_40px_rgba(34,186,186,0.8)] transition-all duration-300 cursor-pointer"
+                        whileHover={{ scale: 1.05, y: -5 }}
+                        transition={{ type: "spring", stiffness: 120 }}
+            >
+              <h3 className="text-white font-bold text-lg">{card.title}</h3>
+              <p className="text-white/70 text-sm mt-1">{card.desc}</p>
+            </motion.div>
           ))}
         </motion.div>
       </div>

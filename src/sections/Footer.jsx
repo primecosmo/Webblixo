@@ -1,4 +1,4 @@
-import { FaLinkedin, FaFacebook, FaInstagram } from "react-icons/fa";
+import { FaLinkedin, FaFacebook, FaInstagram, FaPhoneAlt, FaEnvelope } from "react-icons/fa";
 import { motion } from "framer-motion";
 
 export default function Footer() {
@@ -9,60 +9,59 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-[#00161e] text-[#efefef] py-16 px-6 sm:px-16 relative overflow-hidden">
-      {/* Background glowing blue lights */}
-      <div className="absolute top-0 left-0 w-64 h-64 rounded-full bg-[#32ddf9]/10 blur-3xl animate-pulse -translate-x-20 -translate-y-20"></div>
-      <div className="absolute bottom-0 right-0 w-64 h-64 rounded-full bg-[#0589d3]/15 blur-3xl animate-pulse translate-x-20 translate-y-20"></div>
+    <footer className="relative bg-[#00161e] text-[#efefef] py-28 px-6 sm:px-16 overflow-hidden">
 
-      <motion.div
-        className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-10 relative z-10"
-        initial={{ opacity: 0, y: 20 }}
+      {/* Top Neon Shapes */}
+      <div className="absolute -top-32 -left-32 w-80 h-80 rounded-l-[300px] bg-gradient-to-br from-[#5535B2]/40 to-[#422D8F]/50 animate-pulse"></div>
+      <div className="absolute -bottom-28 -right-28 w-80 h-80 rounded-r-[300px] bg-gradient-to-tl from-[#22BABA]/40 to-[#1A8E8D]/50 animate-pulse"></div>
+
+      {/* Top Lightning Bar */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-1 bg-gradient-to-r from-[#5535B2] via-[#22BABA] to-[#422D8F] rounded-full opacity-90 animate-pulse-fast"></div>
+
+      {/* Main Content */}
+      <motion.div 
+        className="relative z-10 max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 mb-12 justify-center"
+        initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
+        transition={{ duration: 0.9 }}
       >
-        {/* Branding */}
-        <div className="space-y-4">
-          <h3 className="text-[#32ddf9] font-bold text-xl sm:text-2xl">WEBBLIXO</h3>
-          <p className="text-sm sm:text-base opacity-70 leading-relaxed text-[#efefef]/70">
-            Delivering reliable, high-performance digital experiences with modern technologies, strategic innovation, and elegant design.
+        {/* Branding + Contact */}
+        <div className="space-y-6 flex flex-col items-center md:items-start">
+          <h2 className="text-4xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#5535B2] to-[#22BABA] text-center md:text-left">
+            DEVLEX
+          </h2>
+          <p className="text-white/70 text-base sm:text-lg leading-relaxed text-center md:text-left">
+            We craft futuristic digital experiences with neon aesthetics, premium design, and high-performance solutions.
           </p>
-          <p>info@webblixo.com</p>
+
+{/* Contact Cards */}
+<div className="flex flex-col sm:flex-row gap-5 justify-center md:justify-start">
+  <div className="flex items-center gap-3 p-5 rounded-2xl bg-[#5535B2]/20 hover:bg-[#5535B2]/50 shadow-[0_0_20px_#5535B2aa] transition-all duration-300 min-w-[220px]">
+    <FaPhoneAlt className="text-[#22BABA] text-2xl" />
+    <span className="text-white font-medium">0319 4697821</span>
+  </div>
+  <div className="flex items-center gap-3 p-5 rounded-2xl bg-[#22BABA]/20 hover:bg-[#22BABA]/50 shadow-[0_0_20px_#22BABAaa] transition-all duration-300 min-w-[220px]">
+    <FaEnvelope className="text-[#5535B2] text-2xl" />
+    <span className="text-white font-medium">rohailabbas292@gmail.com</span>
+  </div>
+</div>
+
         </div>
 
-        {/* Quick Links */}
-        <div className="space-y-4">
-          <h3 className="text-[#32ddf9] font-bold text-lg sm:text-xl">Quick Links</h3>
-          <ul className="space-y-2 text-sm sm:text-base">
-            {["home", "about", "projects", "contact"].map((link) => (
-              <li key={link}>
-                <a
-                  href={`#${link}`}
-                  className="hover:text-[#32ddf9] transition-colors duration-300 hover:scale-105 inline-block"
-                >
-                  {link.charAt(0).toUpperCase() + link.slice(1)}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Social / Contact */}
-        <div className="space-y-4">
-          <h3 className="text-[#32ddf9] font-bold text-lg sm:text-xl">Connect Us</h3>
-          <div className="flex gap-5 text-xl sm:text-2xl">
+        {/* Social Media */}
+        <div className="flex flex-col items-center md:items-start sm:ml-20 justify-center gap-6">
+          <h3 className="text-2xl sm:text-3xl font-bold text-[#22BABA]">Follow Us</h3>
+          <div className="flex gap-6 justify-center md:justify-start">
             {socialIcons.map((s, i) => (
               <motion.a
                 key={i}
                 href={s.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                whileHover={{ scale: 1.2, color: "#32ddf9" }}
-                whileTap={{ scale: 0.9 }}
-                className="p-1.5 rounded-full border border-[#32ddf9] 
-                  bg-[#32ddf9]/10 text-[#efefef] shadow-[0_0_12px_#32ddf980] 
-                  hover:shadow-[0_0_18px_#32ddf9ff,0_0_25px_#0589d3ff] 
-                  hover:scale-110 transition-all duration-300"
+                whileHover={{ scale: 1.3, rotate: 10, textShadow: "0 0 12px #22BABA" }}
+                whileTap={{ scale: 0.95 }}
+                className="p-4 rounded-full border border-[#22BABA] bg-[#22BABA]/15 text-[#efefef] shadow-[0_0_15px_#22BABA70] hover:shadow-[0_0_25px_#22BABAaa,0_0_30px_#5535B2aa] transition-all duration-300 text-3xl"
               >
                 {s.icon}
               </motion.a>
@@ -71,25 +70,18 @@ export default function Footer() {
         </div>
       </motion.div>
 
-      {/* Divider */}
-      <motion.div
-        className="border-t border-[#32ddf9]/30 my-10 relative z-10"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-      />
+      {/* Bottom Lightning Bar */}
+      <div className="absolute bottom-20 left-1/2 -translate-x-1/2 w-3/4 h-1 bg-gradient-to-r from-[#22BABA] via-[#5535B2] to-[#1A8E8D] rounded-full opacity-90 animate-pulse-fast"></div>
 
-      {/* Copyright */}
-      <motion.div
-        className="text-center text-xs sm:text-sm opacity-60 relative z-10"
-        initial={{ opacity: 0, y: 10 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, delay: 0.2 }}
-      >
-        &copy; {new Date().getFullYear()} WEBBLIXO. All rights reserved.
-      </motion.div>
+      {/* Bottom Info Section */}
+      <div className="relative z-10 max-w-4xl mx-auto mt-24 text-center space-y-4">
+        <p className="text-white/50 sm:text-base">
+          DEVLEX – Transforming ideas into high-tech digital realities with innovation and neon brilliance.
+        </p>
+        <p className="text-white/40 text-sm sm:text-base">
+          All rights reserved © {new Date().getFullYear()} DEVLEX
+        </p>
+      </div>
     </footer>
   );
 }

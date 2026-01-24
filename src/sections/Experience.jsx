@@ -1,218 +1,107 @@
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useEffect, useMemo, useRef, useState } from "react";
+import React from "react";
+import { FaLaptopCode, FaChartLine, FaShieldAlt, FaRocket, FaUsers, FaBullhorn, FaCogs, FaAward, FaLightbulb } from "react-icons/fa";
 
-const experiences = [
-  {
-    role: "MERN STACK DEVELOPMENT",
-    company: "WEBBLIXO",
-    duration: "2014",
-    description:
-      "We build scalable, secure, and high-performance web apps with MongoDB, Express, React, and Node.js.",
-  },
-  {
-    role: "SOCIAL MEDIA MANAGEMENT",
-    company: "WEBBLIXO",
-    duration: "2014",
-    description:
-      "We boost your brand’s presence with strategic social media and digital marketing, driving engagement, leads, and results.",
-  },
-  {
-    role: "SEO OPTIMIZATION",
-    company: "WEBBLIXO",
-    duration: "2014",
-    description:
-      "We improve search engine rankings with on-page, off-page, and technical SEO to drive organic traffic and long-term growth.",
-  },
-  {
-    role: "GRAPHIC DESIGNING",
-    company: "WEBBLIXO",
-    duration: "2014",
-    description:
-      "We create professional logos, branding, social media creatives, and marketing designs that strengthen brand identity.",
-  },
-];
+export default function ServicesPremium() {
+  const stats = [
+    { icon: <FaAward />, label: "Experience", value: "12+ Years", sub: "Delivering consistent high-quality results across industries.", color: "#FFD700" },
+    { icon: <FaUsers />, label: "Clients", value: "Global Brands", sub: "Trusted by renowned companies worldwide.", color: "#22BABA" },
+    { icon: <FaCogs />, label: "Specialty", value: "Web & UI/UX", sub: "Expertise in scalable web apps & seamless user experiences.", color: "#5535B2" },
+    { icon: <FaLightbulb />, label: "Innovations", value: "100+ Projects", sub: "Creative solutions that drive measurable business impact.", color: "#FF6F61" },
+  ];
 
-function ExperienceItem({ exp, idx, start, end, scrollYProgress, layout }) {
-  // First 2 items fully visible
-  const initialVisible = idx < 2;
+  const services = [
+    { 
+      icon: <FaLaptopCode />, 
+      title: "MERN Stack Development", 
+      desc: "We build scalable, secure, and high-performance web applications using MongoDB, Express, React, and Node.js.", 
+      benefits: ["Custom web apps tailored to your business", "High performance and secure architecture", "Future-ready and scalable"], 
+      color: "#5535B2" 
+    },
+    { 
+      icon: <FaChartLine />, 
+      title: "SEO Optimization", 
+      desc: "Improve your online presence with expert SEO strategies that boost rankings and drive organic traffic.", 
+      benefits: ["Keyword research & optimization", "Technical SEO & on-page fixes", "Analytics & performance tracking"], 
+      color: "#22BABA" 
+    },
+    { 
+      icon: <FaShieldAlt />, 
+      title: "Cybersecurity", 
+      desc: "Protect your digital assets with cutting-edge cybersecurity practices and risk management.", 
+      benefits: ["Threat assessment & vulnerability checks", "Data encryption & secure architecture", "Continuous monitoring & support"], 
+      color: "#FFD700" 
+    },
+    { 
+      icon: <FaRocket />, 
+      title: "Digital Marketing", 
+      desc: "Grow your brand with strategic marketing across social media, paid campaigns, and content.", 
+      benefits: ["Targeted ad campaigns", "Content strategy & creation", "Social media management & analytics"], 
+      color: "#FF6F61" 
+    },
+    { 
+      icon: <FaUsers />, 
+      title: "BPO & Support", 
+      desc: "Enhance customer satisfaction and operational efficiency with optimized support models.", 
+      benefits: ["24/7 customer support solutions", "Automated and scalable processes", "Cost-efficient operations"], 
+      color: "#5535B2" 
+    },
+    { 
+      icon: <FaBullhorn />, 
+      title: "Branding & Design", 
+      desc: "Strengthen your brand identity with creative logos, UI/UX design, and marketing materials.", 
+      benefits: ["Visual identity & brand guidelines", "User-centered UI/UX design", "Marketing collateral design"], 
+      color: "#22BABA" 
+    },
+    { 
+      icon: <FaCogs />, 
+      title: "Process Automation", 
+      desc: "Automate repetitive workflows and improve operational efficiency across your business.", 
+      benefits: ["Workflow automation", "Productivity optimization", "Error reduction & consistency"], 
+      color: "#FFD700" 
+    },
+  ];
 
-  const opacity = useTransform(
-    scrollYProgress,
-    initialVisible ? [0, 0] : [start, end],
-    initialVisible ? [1, 1] : [0, 1]
-  );
-
-  const scale = useTransform(
-    scrollYProgress,
-    initialVisible ? [0, 0] : [start, end],
-    initialVisible ? [1, 1] : [0.6, 1]
-  );
-
-  const y = useTransform(
-    scrollYProgress,
-    initialVisible ? [0, 0] : [start, end],
-    initialVisible ? [0, 0] : [idx % 2 === 0 ? 30 : -30, 0]
-  );
-
-  const x = useTransform(
-    scrollYProgress,
-    initialVisible ? [0, 0] : [start, end],
-    initialVisible ? [0, 0] : [-10, 0]
-  );
-
-  if (layout === "desktop") {
-    return (
-      <div className="relative flex flex-1 justify-center items-center min-w-0">
-        {/* Yellow timeline dot */}
-        <motion.div
-          className="z-10 w-7 h-7 rounded-full bg-[#fae10a] shadow-[0_0_0_8px_rgba(250,225,10,0.25)]"
-          style={{ scale, opacity }}
-        />
-
-        {/* Timeline line */}
-        <motion.div
-          className={`absolute ${idx % 2 === 0 ? "-top-7" : "-bottom-7"} w-[3px] bg-[#fae10a]/50`}
-          style={{ height: 35, opacity }}
-        />
-
-        {/* Card */}
-        <motion.article
-          className={`absolute ${idx % 2 === 0 ? "bottom-14" : "top-14"} bg-[#00161e]/80 backdrop-blur border border-[#0589d3]/50 rounded-xl p-6 w-[300px] shadow-xl`}
-          style={{ opacity, y }}
-          transition={{ duration: 0.45, delay: idx * 0.1 }}
-        >
-          <h3 className="text-xl font-semibold text-[#fae10a]">{exp.role}</h3>
-          <p className="text-md text-[#efefef]/70 mb-3">
-            {exp.company} · {exp.duration}
-          </p>
-          <p className="text-md text-[#efefef]/80">{exp.description}</p>
-        </motion.article>
-      </div>
-    );
-  }
-
-  // Mobile layout
   return (
-    <div className="flex relative items-start">
-      <motion.div
-        className="absolute -left-2 top-1 z-10 w-3.5 h-3.5 rounded-full bg-[#fae10a] shadow-[0_0_0_3px_rgba(250,225,10,0.25)]"
-        style={{ scale, opacity }}
-      />
-
-      <motion.article
-        className="bg-[#00161e]/80 backdrop-blur border border-[#0589d3]/50 rounded-lg p-2.5 w-[70vw] ml-4 shadow-md"
-        style={{ opacity, x }}
-        transition={{ duration: 0.45, delay: idx * 0.1 }}
-      >
-        <h3 className="text-sm font-semibold text-[#fae10a]">{exp.role}</h3>
-        <p className="text-xs text-[#efefef]/70 mb-1">
-          {exp.company} · {exp.duration}
+    <section className="relative bg-[#0B0C1A] py-32 px-6 sm:px-16 overflow-hidden">
+      {/* Heading */}
+      <div className="text-center max-w-4xl mx-auto mb-24">
+        <h2 className="text-5xl sm:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#FFD700] via-[#5535B2] to-[#22BABA] mb-6">
+          Our Premium Experience
+        </h2>
+        <p className="text-white/70 text-lg sm:text-xl">
+          Delivering high-end solutions with innovation, technology, and design that set industry benchmarks. We empower businesses to scale efficiently and securely.
         </p>
-        <p className="text-xs text-[#efefef]/80 leading-tight">{exp.description}</p>
-      </motion.article>
-    </div>
-  );
-}
+      </div>
 
-export default function Experience() {
-  const sceneRef = useRef(null);
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 768);
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
-
-  const sectionHeight = isMobile ? 28 * experiences.length : 105 * experiences.length;
-
-  const { scrollYProgress } = useScroll({
-    target: sceneRef,
-    offset: ["start start", "end end"],
-  });
-
-  // Thresholds for progressive reveal
-  const thresholds = useMemo(() => {
-    const base = experiences.length;
-    return experiences.map((_, i) => {
-      return (i + 1) / base - 0.2; // reveal slightly early
-    });
-  }, []);
-
-  // Adjust line to start from first 2 visible items
-  const initialLineProgress = 2 / experiences.length; // 2 items already visible
-  const lineSize = useTransform(scrollYProgress, (v) => {
-    const progress = initialLineProgress + v * (1 - initialLineProgress);
-    return `${Math.min(progress * 100, 100)}%`;
-  });
-
-  return (
-    <section id="experience" className="relative p-5 bg-[#00161e] text-[#efefef]">
-      <div
-        ref={sceneRef}
-        style={{ height: `${sectionHeight}vh`, minHeight: "90vh" }}
-        className="relative"
-      >
-        <div className="sticky top-0 h-screen flex flex-col">
-          <h2 className="text-3xl sm:text-4xl font-semibold mt-4 text-center">
-            Our Services
-          </h2>
-
-          <div className="flex flex-1 items-center justify-center px-4">
-            {!isMobile && (
-              <div className="relative w-full max-w-6xl">
-                {/* Horizontal timeline */}
-                <div className="relative h-1.5 bg-[#efefef]/15 rounded">
-                  <motion.div
-                    className="absolute left-0 top-0 h-1.5 bg-[#fae10a] rounded origin-left"
-                    style={{ width: lineSize }}
-                  />
-                </div>
-
-                <div className="relative flex justify-between mt-2">
-                  {experiences.map((exp, idx) => (
-                    <ExperienceItem
-                      key={idx}
-                      exp={exp}
-                      idx={idx}
-                      start={idx === 0 ? 0 : thresholds[idx - 1]}
-                      end={thresholds[idx]}
-                      scrollYProgress={scrollYProgress}
-                      layout="desktop"
-                    />
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {isMobile && (
-              <div className="relative w-full max-w-sm ml-1">
-                {/* Vertical timeline */}
-                <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-[#efefef]/15 rounded">
-                  <motion.div
-                    className="absolute top-0 left-0 w-0.5 bg-[#fae10a] rounded"
-                    style={{ height: lineSize }}
-                  />
-                </div>
-
-                <div className="relative flex flex-col gap-4 ml-4 mt-3 pb-16">
-                  {experiences.map((exp, idx) => (
-                    <ExperienceItem
-                      key={idx}
-                      exp={exp}
-                      idx={idx}
-                      start={idx === 0 ? 0 : thresholds[idx - 1]}
-                      end={thresholds[idx]}
-                      scrollYProgress={scrollYProgress}
-                      layout="mobile"
-                    />
-                  ))}
-                </div>
-              </div>
-            )}
+      {/* Stats */}
+      <div className="relative max-w-6xl mx-auto mb-20 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        {stats.map((stat, idx) => (
+          <div key={idx} className="bg-white/5 backdrop-blur-md p-8 rounded-2xl border border-white/10 flex flex-col items-center shadow-xl">
+            <div className="text-4xl mb-4" style={{ color: stat.color }}>{stat.icon}</div>
+            <p className="text-3xl font-bold text-white">{stat.value}</p>
+            <p className="text-white/60 mt-2 text-center text-sm">{stat.sub}</p>
           </div>
-        </div>
+        ))}
+      </div>
+
+      {/* Services */}
+      <div className="relative max-w-6xl mx-auto grid lg:grid-cols-2 gap-12">
+        {services.map((service, idx) => (
+          <div key={idx} className="flex flex-col lg:flex-row gap-6 bg-gradient-to-r from-[#00161e]/80 to-[#00161e]/50 border border-white/10 rounded-3xl p-8 shadow-2xl">
+            <div className="text-4xl p-6 rounded-full bg-white/10 shadow-md flex items-center justify-center self-start" style={{ color: service.color }}>
+              {service.icon}
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-white mb-2">{service.title}</h3>
+              <p className="text-white/70 text-sm mb-4">{service.desc}</p>
+              <ul className="list-disc list-inside text-white/60 text-sm space-y-1">
+                {service.benefits.map((b, i) => (
+                  <li key={i}>{b}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );

@@ -1,93 +1,127 @@
 import { useEffect, useRef, useState } from "react";
-import OverlayMenu from "./OverlayMenu.jsx";
-import Logoo from "../assets/logoo.png";
-import { GiHamburgerMenu } from "react-icons/gi";
+import { motion } from "framer-motion";
+import { HiOutlineMenuAlt4 } from "react-icons/hi";
+import Logo from "../assets/dev.png";
 import { Link } from "react-router-dom";
+import OverlayMenu from "./OverlayMenu";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [visible, setVisible] = useState(true);
-  const [forceVisible, setForceVisible] = useState(false);
-
   const lastScrollY = useRef(0);
 
   useEffect(() => {
-    const homeSection = document.querySelector("#home");
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setForceVisible(true);
-          setVisible(true);
-        } else {
-          setForceVisible(false);
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    if (homeSection) observer.observe(homeSection);
-    return () => {
-      if (homeSection) observer.unobserve(homeSection);
-    };
-  }, []);
-
-  // ✅ Scroll behavior (auto-hide disable)
-  useEffect(() => {
     const handleScroll = () => {
-      if (forceVisible || menuOpen) {
+      const currentScrollY = window.scrollY;
+
+      if (currentScrollY < 80) {
         setVisible(true);
+        lastScrollY.current = currentScrollY;
         return;
       }
 
-      const currentScrollY = window.scrollY;
       if (currentScrollY > lastScrollY.current) {
-        setVisible(false); // scroll down → hide
+        setVisible(false);
       } else {
-        setVisible(true); // scroll up → show
+        setVisible(true);
       }
+
       lastScrollY.current = currentScrollY;
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [forceVisible, menuOpen]);
-
-  useEffect(() => {
-    if (!menuOpen) setVisible(true);
-  }, [menuOpen]);
+  }, []);
 
   return (
     <>
-      <nav
-        className={`fixed top-0 left-0  w-full h-20 flex items-center justify-between px-6 py-2 mb-20 z-50 transition-transform duration-300 ${visible ? "translate-y-0" : "-translate-y-full"
-          }`}
+      <motion.nav
+        initial={{ y: -60, opacity: 0 }}
+        animate={{
+          y: visible ? 0 : -120,
+          opacity: visible ? 1 : 0,
+        }}
+        transition={{ duration: 0.4, ease: "easeOut" }}
+        className="
+        fixed top-6 left-1/2 -translate-x-1/2 z-50
+        w-[94%] max-w-7xl h-20
+        rounded-2xl
+        bg-black/50 backdrop-blur-xl
+        border border-white/10
+        shadow-[0_0_80px_rgba(168,85,247,0.35)]
+        "
       >
-        <Link to="/">
-          <div className="flex items-center space-x-2">
-            <img src={Logoo} alt="logo" className="sm:block w-40 h-40" />
+        <div className="h-full px-6 flex items-center justify-between">
+          
+          {/* LOGO + TEXT */}
+          <Link to="/" className="flex items-center gap-3">
+            <img src={Logo} alt="DEVLEX Logo" className="w-10 sm:w-12" />
+            <div className="flex flex-col leading-tight">
+              <span className="
+                text-xl sm:text-2xl font-extrabold
+                bg-gradient-to-r from-purple-400 via-fuchsia-500 to-blue-400
+                bg-clip-text text-transparent
+                drop-shadow-[0_0_12px_rgba(168,85,247,0.8)]
+              ">
+                DEVLEX
+              </span>
+              <span className="text-xs sm:text-sm font-light text-purple-400 tracking-wide">
+                SOLUTIONS
+              </span>
+            </div>
+          </Link>
+
+          {/* DESKTOP LINKS */}
+          <ul className="hidden lg:flex items-center gap-10 text-sm font-medium">
+            {["Home", "About", "Contact"].map((item) => (
+              <li key={item}>
+                <a
+                  href={`#${item.toLowerCase()}`}
+                  className="
+                  text-white/80 hover:text-white
+                  relative after:absolute after:left-0 after:-bottom-1
+                  after:h-[2px] after:w-0 after:bg-purple-500
+                  hover:after:w-full after:transition-all
+                  "
+                >
+                  {item}
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          {/* RIGHT */}
+          <div className="flex items-center gap-4">
+            <a
+              href="#contact"
+              className="
+              hidden lg:inline-block
+              px-6 py-2 rounded-full
+              bg-gradient-to-r from-purple-600 to-blue-600
+              text-white text-sm font-medium
+              shadow-[0_0_25px_rgba(168,85,247,0.6)]
+              hover:scale-105 transition
+              "
+            >
+              Contact Us
+            </a>
+
+            {/* MOBILE MENU */}
+            <button
+              onClick={() => setMenuOpen(true)}
+              className="
+              lg:hidden w-11 h-11 rounded-full
+              flex items-center justify-center
+              bg-white/10 border border-white/20
+              text-white text-2xl
+              hover:scale-110 transition
+              "
+            >
+              <HiOutlineMenuAlt4 />
+            </button>
           </div>
-        </Link>
-
-        <div className="block lg:absolute lg:left-1/2 lg:transform lg:-translate-x-1/2">
-          <button
-            onClick={() => setMenuOpen(true)}
-            className="text-white text-3xl focus:outline-none"
-            aria-label="Open Menu"
-          >
-            <GiHamburgerMenu />
-          </button>
         </div>
-
-        <div className="hidden lg:block">
-          <a
-            href="#contact"
-            className="bg-linear-to-r from-pink-500 to-blue-500 text-white px-5 py-2 rounded-full font-medium shadow-lg hover:opacity-60 transition-opacity duration-300"
-          >
-            Reach Out
-          </a>
-        </div>
-      </nav>
+      </motion.nav>
 
       <OverlayMenu isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
     </>
